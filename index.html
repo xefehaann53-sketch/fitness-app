@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FitTakip" />
+  <title>FitTakip Pro</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <style>
+    :root{
+      --bg:#020617;--bg2:#0b1220;--panel:#0f172a;--panel2:#111827;--card:rgba(15,23,42,.92);
+      --soft:rgba(255,255,255,.06);--soft2:rgba(255,255,255,.04);--line:rgba(148,163,184,.18);
+      --text:#e5e7eb;--muted:#94a3b8;--accent:#22c55e;--accent2:#38bdf8;--warn:#f59e0b;
+      --danger:#ef4444;--shadow:0 18px 50px rgba(0,0,0,.35);--radius:24px;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif}
+    body{min-height:100vh}
+    .app{max-width:520px;margin:0 auto;padding:16px 14px 30px}
+    .hero,.card{background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow)}
+    .hero{padding:18px;background:
+      radial-gradient(circle at top right, rgba(56,189,248,.18), transparent 28%),
+      radial-gradient(circle at top left, rgba(34,197,94,.18), transparent 30%),
+      linear-gradient(180deg,#0f172a,#0b1220)}
+    .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#cbd5e1}
+    h1{font-size:30px;line-height:1.06;margin:8px 0 8px}
+    .sub{color:var(--muted);font-size:14px;line-height:1.5}
+    .pills,.chips,.stats{display:flex;gap:10px;flex-wrap:wrap}
+    .pill,.chip{background:var(--soft);border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:10px 13px;font-size:13px;font-weight:700}
+    .grid{display:grid;gap:14px;margin-top:14px}
+    .card{padding:16px}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .nav{display:grid;grid-template-columns:44px 1fr 44px;gap:12px;align-items:center}
+    button{border:none;cursor:pointer}
+    .btn,.tab,.mini{color:var(--text);background:var(--soft);border:1px solid rgba(255,255,255,.08);border-radius:16px;font-weight:800}
+    .btn{height:44px;font-size:20px}
+    .mini{padding:11px 13px}
+    .center{text-align:center}.label{font-size:12px;color:var(--muted)} .value{font-size:23px;font-weight:900;margin-top:2px}
+    .progress{margin-top:12px;height:12px;border-radius:999px;background:#09111f;border:1px solid var(--line);overflow:hidden}
+    .bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:999px;transition:width .25s ease}
+    .stats{margin-top:14px}
+    .stat{flex:1;min-width:90px;background:var(--soft2);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:12px;text-align:center}
+    .stat .k{font-size:11px;color:var(--muted)} .stat .v{font-size:16px;font-weight:900;margin:4px 0}
+    .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .tab{padding:12px 6px;font-size:13px}.tab.active{background:#f8fafc;color:#0f172a}
+    .section{display:none}.section.active{display:block}
+    h2{font-size:18px;margin:0 0 8px} h3{font-size:16px;margin:0 0 10px}
+    .task-list,.list,.week-list,.meal-list{display:grid;gap:10px}
+    .task,.item,.week-item,.meal{background:var(--soft2);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:14px}
+    .task{display:flex;justify-content:space-between;align-items:center}
+    .taskL{display:flex;align-items:center;gap:12px}
+    .icon{width:38px;height:38px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:18px}
+    .task.done .check{background:var(--accent);border-color:var(--accent);color:#052e16}
+    .check{width:24px;height:24px;border-radius:999px;border:2px solid #64748b;display:grid;place-items:center;font-size:14px}
+    .title{font-size:14px;font-weight:700;line-height:1.35}
+    .inputrow{display:flex;gap:10px;align-items:center}
+    input,select{width:100%;background:#07111f;color:var(--text);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:16px;outline:none}
+    .unit{min-width:64px;text-align:center;padding:14px;background:var(--soft);border:1px solid rgba(255,255,255,.08);border-radius:16px;font-weight:900}
+    .meal-item,.workout-item{background:#07111f;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:10px 12px;font-size:14px}
+    .week-item.active{background:#f8fafc;color:#0f172a}
+    .muted{color:var(--muted)} .week-item.active .muted{color:#475569}
+    .quote{font-size:14px;color:var(--muted)}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    canvas{width:100%;height:180px;background:#07111f;border:1px solid rgba(255,255,255,.06);border-radius:18px}
+    .foot{color:var(--muted);font-size:12px;line-height:1.5;text-align:center}
+    .ok{color:#bbf7d0}.danger{color:#fecaca}
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="hero">
+    <div class="eyebrow">FitTakip Pro</div>
+    <h1>Yağ Yak + Kas Yap</h1>
+    <div class="sub">Gün otomatik algılanır. Her gün için ayrı yemek ve antrenman planı, ilerleme takibi ve kilo grafiği var.</div>
+    <div class="pills" style="margin-top:14px">
+      <div class="pill">2400 kcal</div>
+      <div class="pill">160–180 g protein</div>
+      <div class="pill">3 L su</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="row" style="margin-bottom:12px">
+        <div>
+          <div class="label">Bugün</div>
+          <div id="todayName" class="value">-</div>
+        </div>
+        <button class="mini" id="todayBtn">Bugüne dön</button>
+      </div>
+      <div class="nav">
+        <button class="btn" id="prevBtn">‹</button>
+        <div class="center">
+          <div class="label">Gösterilen gün</div>
+          <div id="selectedDay" class="value">-</div>
+        </div>
+        <button class="btn" id="nextBtn">›</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div>
+          <h2 id="typeTitle">-</h2>
+          <div class="quote" id="quoteText">-</div>
+        </div>
+        <div class="pill" id="completionPill">%0</div>
+      </div>
+      <div class="progress"><div id="progressBar" class="bar"></div></div>
+      <div class="stats">
+        <div class="stat"><div class="k">Protein</div><div class="v">160–180 g</div><div class="k">hedef</div></div>
+        <div class="stat"><div class="k">Su</div><div class="v">3 L</div><div class="k">günlük</div></div>
+        <div class="stat"><div class="k">Adım</div><div class="v">8k+</div><div class="k">minimum</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="today">Bugün</button>
+        <button class="tab" data-tab="meals">Yemek</button>
+        <button class="tab" data-tab="week">Hafta</button>
+        <button class="tab" data-tab="stats">İlerleme</button>
+      </div>
+    </div>
+
+    <div class="section active" id="tab-today">
+      <div class="card">
+        <h2>Günlük kontrol listesi</h2>
+        <div class="sub" style="margin-bottom:12px">Her tik otomatik kaydedilir.</div>
+        <div class="task-list" id="taskList"></div>
+      </div>
+
+      <div class="card">
+        <h2>Sabah kilo kaydı</h2>
+        <div class="sub" style="margin-bottom:12px">En doğru ölçüm: sabah, aç karnına.</div>
+        <div class="inputrow">
+          <input id="weightInput" type="number" step="0.1" placeholder="Örn. 84.6">
+          <div class="unit">kg</div>
+        </div>
+        <div class="grid2" style="margin-top:12px">
+          <button class="mini" id="copySummaryBtn">Özet Kopyala</button>
+          <button class="mini" id="resetDayBtn">Günü Sıfırla</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Bugünkü antrenman</h2>
+        <div class="list" id="workoutList"></div>
+      </div>
+
+      <div class="card">
+        <h2>Günün odakları</h2>
+        <div class="chips" id="focusList"></div>
+      </div>
+    </div>
+
+    <div class="section" id="tab-meals">
+      <div class="card">
+        <h2 id="mealTitle">Yemek planı</h2>
+        <div class="sub" style="margin-bottom:12px">Gramlı ve uygulanabilir düzen.</div>
+        <div class="meal-list" id="mealList"></div>
+      </div>
+    </div>
+
+    <div class="section" id="tab-week">
+      <div class="card">
+        <h2>Haftalık görünüm</h2>
+        <div class="sub" style="margin-bottom:12px">Hangi günde ne kadar ilerlediğini gör.</div>
+        <div class="week-list" id="weekList"></div>
+      </div>
+    </div>
+
+    <div class="section" id="tab-stats">
+      <div class="card">
+        <h2>Kilo grafiği</h2>
+        <div class="sub" style="margin-bottom:12px">Girdiğin sabah kiloları burada görünür.</div>
+        <canvas id="weightChart" width="460" height="180"></canvas>
+      </div>
+      <div class="card">
+        <h2>Haftalık özet</h2>
+        <div class="list" id="summaryList"></div>
+      </div>
+    </div>
+
+    <div class="foot">
+      Gerçek App Store yayını yapamam. Ama bu paket, kurulumdan sonra iPhone ana ekrana eklenip uygulama gibi kullanılabilir.
+    </div>
+  </div>
+</div>
+
+<script>
+const dayOrder=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"];
+const tasks=[
+  {key:"kahvalti",icon:"🍳",label:"Kahvaltıyı tamamladım"},
+  {key:"ogle",icon:"🍽️",label:"Öğle öğününü atlamadım"},
+  {key:"aksam",icon:"🥗",label:"Akşamı planlı yedim"},
+  {key:"protein",icon:"💪",label:"Protein hedefime yaklaştım"},
+  {key:"antrenman",icon:"🏋️",label:"Bugünkü antrenmanı yaptım"},
+  {key:"adim",icon:"👟",label:"8.000+ adım attım"},
+  {key:"su",icon:"💧",label:"3 litre su içtim"},
+  {key:"uyku",icon:"😴",label:"7+ saat uyudum"},
+  {key:"tarti",icon:"⚖️",label:"Sabah kilomu girdim"}
+];
+const program={
+"Pazartesi":{type:"Üst Vücut",quote:"Haftaya güçlü başla.",meals:[{title:"Kahvaltı",items:["3 yumurta","40 g peynir","50 g tam buğday ekmek","domates/salatalık"]},{title:"Öğle",items:["170 g tavuk göğsü","120 g pişmiş pirinç veya bulgur","salata"]},{title:"Akşam",items:["180 g tavuk veya kırmızı et","200 g yoğurt","sebze"]},{title:"Ara Öğün",items:["200 g yoğurt","1 muz","15 g badem"]},{title:"Antrenman Sonrası",items:["1 muz","yoğurt veya süt"]}],workout:["Şınav 4 x 10","Pike push-up 3 x 8","Plank 3 x 40 sn","8.000–10.000 adım"],focus:["Protein hedefi","Antrenmanı tamamlama","Su 3 litre"]},
+"Salı":{type:"Alt Vücut",quote:"Bacak günü atlanmaz.",meals:[{title:"Kahvaltı",items:["3 yumurta","40 g peynir","50 g tam buğday ekmek","domates/salatalık"]},{title:"Öğle",items:["170 g tavuk göğsü","120 g pişmiş pirinç veya bulgur","salata"]},{title:"Akşam",items:["180 g tavuk veya kırmızı et","200 g yoğurt","sebze"]},{title:"Ara Öğün",items:["200 g yoğurt","1 muz","15 g badem"]}],workout:["Squat 4 x 15","Lunge 3 x 12","Glute bridge 3 x 15","8.000–10.000 adım"],focus:["Doğru form","Düzenli nefes","Su 3 litre"]},
+"Çarşamba":{type:"Aktif Dinlenme",quote:"Dinlenmek de planın parçası.",meals:[{title:"Kahvaltı",items:["3 yumurta","40 g peynir","50 g tam buğday ekmek"]},{title:"Öğle",items:["170 g tavuk göğsü","salata","isteğe bağlı 100 g yoğurt"]},{title:"Akşam",items:["180 g tavuk veya kırmızı et","200 g yoğurt","sebze"]},{title:"Ara Öğün",items:["200 g yoğurt","1 meyve","15 g badem"]}],workout:["20–30 dk yürüyüş","8.000–10.000 adım","Esneme 10 dk"],focus:["Toparlanma","Adım hedefi","Uyku 7–8 saat"]},
+"Perşembe":{type:"Üst Vücut",quote:"Devamlılık sonuç getirir.",meals:[{title:"Kahvaltı",items:["3 yumurta","40 g peynir","50 g tam buğday ekmek","domates/salatalık"]},{title:"Öğle",items:["170 g tavuk göğsü","120 g pişmiş pirinç veya bulgur","salata"]},{title:"Akşam",items:["180 g tavuk veya kırmızı et","200 g yoğurt","sebze"]},{title:"Ara Öğün",items:["200 g yoğurt","1 muz","15 g badem"]},{title:"Antrenman Sonrası",items:["1 muz","yoğurt veya süt"]}],workout:["Şınav 4 x 10","Pike push-up 3 x 8","Plank 3 x 40 sn","8.000–10.000 adım"],focus:["Tekrar kalitesi","Protein hedefi","Su 3 litre"]},
+"Cuma":{type:"Alt Vücut",quote:"Haftayı güçlü bitir.",meals:[{title:"Kahvaltı",items:["3 yumurta","40 g peynir","50 g tam buğday ekmek","domates/salatalık"]},{title:"Öğle",items:["170 g tavuk göğsü","120 g pişmiş pirinç veya bulgur","salata"]},{title:"Akşam",items:["180 g tavuk veya kırmızı et","200 g yoğurt","sebze"]},{title:"Ara Öğün",items:["200 g yoğurt","1 muz","15 g badem"]}],workout:["Squat 4 x 15","Lunge 3 x 12","Glute bridge 3 x 15","8.000–10.000 adım"],focus:["Son setleri bırakma","Su 3 litre","Akşam temiz beslenme"]},
+"Cumartesi":{type:"Kardiyo",quote:"Hafif ama etkili bir gün.",meals:[{title:"Kahvaltı",items:["3 yumurta","40 g peynir","50 g tam buğday ekmek"]},{title:"Öğle",items:["170 g tavuk göğsü","salata","isteğe bağlı daha az karbonhidrat"]},{title:"Akşam",items:["180 g tavuk veya kırmızı et","200 g yoğurt","sebze"]},{title:"Ara Öğün",items:["200 g yoğurt","1 meyve","15 g badem"]}],workout:["30 dk tempolu yürüyüş","veya 15 dk HIIT","8.000–10.000 adım"],focus:["Yağ yakım günü","Temiz beslenme","Uyku düzeni"]},
+"Pazar":{type:"Tam Dinlenme",quote:"Kas gelişimi dinlenmede tamamlanır.",meals:[{title:"Kahvaltı",items:["3 yumurta","40 g peynir","50 g tam buğday ekmek"]},{title:"Öğle",items:["170 g tavuk göğsü","salata"]},{title:"Akşam",items:["180 g tavuk veya kırmızı et","200 g yoğurt","sebze"]},{title:"Ara Öğün",items:["200 g yoğurt","1 meyve","15 g badem"]}],workout:["Tam dinlenme","Hafif yürüyüş serbest","Esneme serbest"],focus:["Toparlanma","Su 3 litre","Yeni haftaya hazırlık"]}
+};
+const $=id=>document.getElementById(id);
+function getTodayName(){const n=new Date().getDay();return ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"][n]}
+function getDateKey(dayName){const now=new Date();const ci=dayOrder.indexOf(getTodayName());const ti=dayOrder.indexOf(dayName);const d=new Date(now);d.setDate(now.getDate()+(ti-ci));return d.toISOString().slice(0,10)}
+function load(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+function save(key,val){localStorage.setItem(key,JSON.stringify(val))}
+let selectedDay=getTodayName(), activeTab="today", checks=load("fitpro-checks",{}), weights=load("fitpro-weights",{}), notes=load("fitpro-notes",{});
+function currentKey(){return getDateKey(selectedDay)}
+function currentChecks(){return checks[currentKey()]||{}}
+function completion(){return Math.round(tasks.filter(t=>currentChecks()[t.key]).length/tasks.length*100)}
+function toggleTask(key){checks[currentKey()]={...(checks[currentKey()]||{}),[key]:!(checks[currentKey()]||{})[key]};save("fitpro-checks",checks);render()}
+function resetDay(){checks[currentKey()]={};weights[currentKey()]="";save("fitpro-checks",checks);save("fitpro-weights",weights);render()}
+function renderTasks(){ $("taskList").innerHTML=""; tasks.forEach(t=>{const done=!!currentChecks()[t.key]; const b=document.createElement("button"); b.className="task"+(done?" done":""); b.innerHTML=`<div class="taskL"><div class="icon">${t.icon}</div><div class="title">${t.label}</div></div><div class="check">${done?"✓":""}</div>`; b.onclick=()=>toggleTask(t.key); $("taskList").appendChild(b);});}
+function renderWorkout(){ $("workoutList").innerHTML=""; program[selectedDay].workout.forEach(x=>{const d=document.createElement("div"); d.className="workout-item"; d.textContent=x; $("workoutList").appendChild(d)})}
+function renderFocus(){ $("focusList").innerHTML=""; program[selectedDay].focus.forEach(x=>{const s=document.createElement("span"); s.className="chip"; s.textContent=x; $("focusList").appendChild(s)})}
+function renderMeals(){ $("mealTitle").textContent=selectedDay+" yemek planı"; $("mealList").innerHTML=""; program[selectedDay].meals.forEach(m=>{const wrap=document.createElement("div"); wrap.className="meal"; wrap.innerHTML=`<h3>${m.title}</h3>`; m.items.forEach(it=>{const x=document.createElement("div"); x.className="meal-item"; x.textContent=it; wrap.appendChild(x)}); $("mealList").appendChild(wrap)})}
+function renderWeek(){ $("weekList").innerHTML=""; dayOrder.forEach(day=>{const key=getDateKey(day); const done=tasks.filter(t=>(checks[key]||{})[t.key]).length; const pct=Math.round(done/tasks.length*100); const b=document.createElement("button"); b.className="week-item"+(day===selectedDay?" active":""); b.innerHTML=`<div class="row"><div><div style="font-weight:900">${day}</div><div class="muted" style="font-size:13px;margin-top:3px">${program[day].type}</div></div><div class="pill">${pct}%</div></div>`; b.onclick=()=>{selectedDay=day; render()}; $("weekList").appendChild(b)})}
+function drawChart(){ const c=$("weightChart"),ctx=c.getContext("2d"); ctx.clearRect(0,0,c.width,c.height); const items=Object.entries(weights).filter(([,v])=>v!==""&&!isNaN(parseFloat(v))).sort((a,b)=>a[0].localeCompare(b[0])); ctx.strokeStyle="rgba(148,163,184,.25)"; ctx.lineWidth=1;
+  for(let i=0;i<4;i++){const y=24+i*38; ctx.beginPath(); ctx.moveTo(36,y); ctx.lineTo(c.width-12,y); ctx.stroke()}
+  if(items.length===0){ctx.fillStyle="#94a3b8"; ctx.font="14px sans-serif"; ctx.fillText("Grafik için kilo gir.", 36, 96); return;}
+  const vals=items.map(x=>parseFloat(x[1])); const min=Math.min(...vals)-0.4, max=Math.max(...vals)+0.4, left=36, right=c.width-16, top=16, bottom=c.height-24;
+  ctx.fillStyle="#94a3b8"; ctx.font="11px sans-serif"; ctx.fillText(max.toFixed(1)+" kg", 4, 20); ctx.fillText(min.toFixed(1)+" kg", 4, bottom);
+  ctx.strokeStyle="#38bdf8"; ctx.lineWidth=3; ctx.beginPath();
+  items.forEach(([date,val],i)=>{const x=left + (items.length===1 ? (right-left)/2 : i*(right-left)/(items.length-1)); const y=bottom - ((parseFloat(val)-min)/(max-min||1))*(bottom-top); if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);});
+  ctx.stroke();
+  items.forEach(([date,val],i)=>{const x=left + (items.length===1 ? (right-left)/2 : i*(right-left)/(items.length-1)); const y=bottom - ((parseFloat(val)-min)/(max-min||1))*(bottom-top);
+    ctx.fillStyle="#22c55e"; ctx.beginPath(); ctx.arc(x,y,4,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle="#94a3b8"; ctx.font="10px sans-serif"; ctx.fillText(date.slice(5), x-12, c.height-8);
+  });
+}
+function renderSummary(){ const keys=Object.keys(checks).sort(); let best=0, totalDone=0, totalPossible=0; keys.forEach(k=>{const done=tasks.filter(t=>(checks[k]||{})[t.key]).length; totalDone+=done; totalPossible+=tasks.length; if(done===tasks.length) best++}); 
+  const avg=totalPossible?Math.round(totalDone/totalPossible*100):0;
+  const w=Object.values(weights).filter(v=>v!==""&&!isNaN(parseFloat(v))).map(parseFloat);
+  const first=w.length? w[0]:null, last=w.length? w[w.length-1]:null, diff=(first!=null&&last!=null)?(last-first):null;
+  $("summaryList").innerHTML=`
+    <div class="item"><div class="row"><div><div class="title">Genel uyum oranı</div><div class="muted">Tüm kayıtlı günlerin ortalaması</div></div><div class="pill">${avg}%</div></div></div>
+    <div class="item"><div class="row"><div><div class="title">Tam tamamlanan gün</div><div class="muted">Tüm maddeler işaretlenen gün sayısı</div></div><div class="pill">${best}</div></div></div>
+    <div class="item"><div class="row"><div><div class="title">Kilo değişimi</div><div class="muted">İlk ve son sabah kilosu farkı</div></div><div class="pill ${diff!=null && diff<=0 ? 'ok':''} ${diff!=null && diff>0 ? 'danger':''}">${diff==null?'—':(diff>0?'+':'')+diff.toFixed(1)+' kg'}</div></div></div>
+  `;
+}
+function renderTabs(){ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===activeTab)); document.querySelectorAll(".section").forEach(s=>s.classList.remove("active")); $("tab-"+activeTab).classList.add("active")}
+function render(){ $("todayName").textContent=getTodayName(); $("selectedDay").textContent=selectedDay; $("typeTitle").textContent=program[selectedDay].type; $("quoteText").textContent=program[selectedDay].quote; $("completionPill").textContent="%"+completion(); $("progressBar").style.width=completion()+"%"; $("weightInput").value=weights[currentKey()]||""; renderTasks(); renderWorkout(); renderFocus(); renderMeals(); renderWeek(); renderSummary(); renderTabs(); drawChart() }
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{activeTab=b.dataset.tab; renderTabs()});
+$("prevBtn").onclick=()=>{const i=dayOrder.indexOf(selectedDay); selectedDay=dayOrder[(i-1+dayOrder.length)%dayOrder.length]; render()};
+$("nextBtn").onclick=()=>{const i=dayOrder.indexOf(selectedDay); selectedDay=dayOrder[(i+1)%dayOrder.length]; render()};
+$("todayBtn").onclick=()=>{selectedDay=getTodayName(); render()};
+$("weightInput").addEventListener("input",e=>{weights[currentKey()]=e.target.value; save("fitpro-weights",weights); checks[currentKey()]={...(checks[currentKey()]||{}),tarti:!!e.target.value}; save("fitpro-checks",checks); render()});
+$("resetDayBtn").onclick=resetDay;
+$("copySummaryBtn").onclick=async()=>{
+  const txt=`${selectedDay} | ${program[selectedDay].type}\nTamamlanma: %${completion()}\nKilo: ${weights[currentKey()]||'-'} kg\nOdak: ${program[selectedDay].focus.join(", ")}`;
+  try{await navigator.clipboard.writeText(txt); alert("Gün özeti kopyalandı.");}catch{alert(txt);}
+};
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+render();
+</script>
+</body>
+</html>
